@@ -188,11 +188,11 @@ namespace Farming_session
 				currentDirection = Direction.Right;
 				inMovement = true;
 				Move(Speed, 0);
-			} else if (newKeyboardState.IsKeyDown(Keys.Z) && !CollisionUp()) {
+			} else if (newKeyboardState.IsKeyDown(Keys.W) && !CollisionUp()) {
 				currentDirection = Direction.Up;
 				inMovement = true;
 				Move(0, -Speed);
-			} else if (newKeyboardState.IsKeyDown(Keys.Q) && !CollisionLeft()) {
+			} else if (newKeyboardState.IsKeyDown(Keys.A) && !CollisionLeft()) {
 				currentDirection = Direction.Left;
 				inMovement = true;
 				Move(-Speed, 0);
@@ -205,8 +205,8 @@ namespace Farming_session
 			}
 
 			//For animation
-			if (newKeyboardState.IsKeyDown(Keys.Q) && oldKeyboardState.IsKeyUp(Keys.Q)
-				|| newKeyboardState.IsKeyDown(Keys.Z) && oldKeyboardState.IsKeyUp(Keys.Z)
+			if (newKeyboardState.IsKeyDown(Keys.A) && oldKeyboardState.IsKeyUp(Keys.A)
+				|| newKeyboardState.IsKeyDown(Keys.W) && oldKeyboardState.IsKeyUp(Keys.W)
 				|| newKeyboardState.IsKeyDown(Keys.D) && oldKeyboardState.IsKeyUp(Keys.D)
 				|| newKeyboardState.IsKeyDown(Keys.S) && oldKeyboardState.IsKeyUp(Keys.S)) {
 				count = 1;

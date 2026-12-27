@@ -24,6 +24,11 @@ namespace Farming_session
 
 		internal static void RunGame()
 		{
+			//Maps and saves are read from the folder of the game
+			Environment.CurrentDirectory = AppContext.BaseDirectory;
+			//Numbers in the saves are written with a dot, whatever the language of the computer
+			System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+			System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
 			game = new MainGame();
 			game.Run();
 #if !__IOS__ && !__TVOS__

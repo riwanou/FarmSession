@@ -102,7 +102,7 @@ namespace Farming_session
 				tileSelector.SwitchInventoryRight();
 			}
 
-			if (newKeyboardState.IsKeyDown(Keys.A) && oldKeyboardState.IsKeyUp(Keys.A)) {
+			if (newKeyboardState.IsKeyDown(Keys.Q) && oldKeyboardState.IsKeyUp(Keys.Q)) {
 				tileSelector.SwitchInventoryLeft();
 			}
 

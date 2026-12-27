@@ -14,9 +14,6 @@ namespace Farming_session
 		//Item
 		public static Dictionary<string, Texture2D> ItemTexture { get; private set; }
 
-		//Shader
-		public static Effect ProjectileBloomEffect;
-
 		//Basic Point
 		public static Texture2D PointTexture;
 
@@ -27,12 +24,10 @@ namespace Farming_session
 
 			ItemTexture = new Dictionary<string, Texture2D>()
 			{
-				{"wheat", pContent.Load<Texture2D>("wheatItem") },
-				{"wheatSeed", pContent.Load<Texture2D>("wheatSeed")},
-				{"scythe", pContent.Load<Texture2D>("scythe")}
+				{"wheat", pContent.Load<Texture2D>("GUI/wheatItem") },
+				{"wheatSeed", pContent.Load<Texture2D>("GUI/wheatSeed")},
+				{"scythe", pContent.Load<Texture2D>("GUI/scythe")}
 			};
-
-			ProjectileBloomEffect = pContent.Load<Effect>("Shader/ProjectileBloom");
 
 			PointTexture = new Texture2D(mainGame.GraphicsDevice, 1, 1, false, SurfaceFormat.Color);
 			PointTexture.SetData(new[] { Color.White });

@@ -12,7 +12,14 @@ namespace Farming_session
 		Texture2D lightMask; //LightTexture
 		RenderTarget2D lightTarget; //RenderTarget
 
-		Effect lightEffect; //Shader
+		//Multiplies what is on screen by the light, same result as Shader/FirstShader.fx
+		static readonly BlendState Multiply = new BlendState() {
+			ColorSourceBlend = Blend.DestinationColor,
+			ColorDestinationBlend = Blend.Zero,
+			AlphaSourceBlend = Blend.Zero,
+			AlphaDestinationBlend = Blend.One,
+		};
+
 		public List<LightSource> lstLightSource; //LightSource object
 
 		public Color BackgroundColor; //The background of the light RenderTarget
@@ -39,7 +46,6 @@ namespace Farming_session
 		{
 			//RenderTarget
 			lightMask = mainGame.Content.Load<Texture2D>("WhiteLightCircle");
-			lightEffect = mainGame.Content.Load<Effect>("Shader/FirstShader");
 
 			//Size of the screen
 			var pp = mainGame.GraphicsDevice.PresentationParameters;
@@ -72,9 +78,12 @@ namespace Farming_session
 
 			mainGame.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, 
 			                           null, null, null, camera.Transform);
-			lightEffect.Parameters["lightMask"].SetValue(lightTarget);
-			lightEffect.CurrentTechnique.Passes[0].Apply();
 			mainGame.spriteBatch.Draw(mainTarget, Vector2.Zero, Color.White);
+			mainGame.spriteBatch.End();
+
+			mainGame.spriteBatch.Begin(SpriteSortMode.Immediate, Multiply, SamplerState.PointClamp,
+			                           null, null, null, camera.Transform);
+			mainGame.spriteBatch.Draw(lightTarget, Vector2.Zero, Color.White);
 			mainGame.spriteBatch.End();
 		}
 	}

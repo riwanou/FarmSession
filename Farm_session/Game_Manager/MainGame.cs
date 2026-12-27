@@ -50,7 +50,7 @@ namespace Farming_session
 			//TODO: use this.Content to load your game content here 
 
 			AssetManager.Load(this);
-			gameState.ChangeScene(GameState.SceneType.Test);
+			gameState.ChangeScene(GameState.SceneType.Menu);
 		}
 
 		protected override void Update(GameTime gameTime)

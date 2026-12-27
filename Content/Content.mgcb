@@ -3,14 +3,13 @@
 
 /outputDir:bin/$(Platform)
 /intermediateDir:obj/$(Platform)
-/platform:Windows
+/platform:DesktopGL
 /config:
 /profile:Reach
 /compress:False
 
 #-------------------------------- References --------------------------------#
 
-/reference:../../packages/InfinitespaceStudios.Pipeline.1.0.9/tools/InfinitespaceStudios.Pipeline.dll
 
 #---------------------------------- Content ---------------------------------#
 
@@ -176,15 +175,6 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:GUI/wheatSeed.png
-
-#begin Shader/FirstShader.fx
-/importer:EffectImporter
-/processor:RemoteEffectProcessor
-/processorParam:RemoteAddress=pipeline.infinitespace-studios.co.uk
-/processorParam:RemotePort=443
-/processorParam:Protocol=https
-/processorParam:DebugMode=Auto
-/build:Shader/FirstShader.fx
 
 #begin WhiteLightCircle.png
 /importer:TextureImporter
@@ -389,13 +379,4 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:Particle/ProjectileParticle.png
-
-#begin Shader/ProjectileBloom.fx
-/importer:EffectImporter
-/processor:RemoteEffectProcessor
-/processorParam:RemoteAddress=pipeline.infinitespace-studios.co.uk
-/processorParam:RemotePort=443
-/processorParam:Protocol=https
-/processorParam:DebugMode=Auto
-/build:Shader/ProjectileBloom.fx
 

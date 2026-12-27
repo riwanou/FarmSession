@@ -39,12 +39,10 @@ namespace Farming_session
 		{
 			
 			
-			AssetManager.ProjectileBloomEffect.CurrentTechnique.Passes[0].Apply();
 			for (int i = 0; i < lstSpell.Count; i++) {
 				if (lstSpell[i].ProjectileBloomEffect) {
 					spriteBatch.Begin(SpriteSortMode.Immediate, null, SamplerState.PointClamp, null,
 					  null, null, null);
-					AssetManager.ProjectileBloomEffect.CurrentTechnique.Passes[0].Apply();
 					lstSpell[i].Draw(spriteBatch);
 					spriteBatch.End();
 				} else {
